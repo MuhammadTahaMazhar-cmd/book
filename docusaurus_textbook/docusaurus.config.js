@@ -14,8 +14,8 @@ const config = {
 
   // GitHub pages deployment config.
   // If you aren't using GitHub pages, you don't need these.
-  organizationName: 'subhankaladi', // Usually your GitHub org/user name.
-  projectName: 'physical-ai-humanoid-robotics-textbook', // Usually your repo name.
+  organizationName: 'Mylife-chandafatima', // Usually your GitHub org/user name.
+  projectName: 'ai_book_2', // Usually your repo name.
   deploymentBranch: 'gh-pages',
 
   onBrokenLinks: 'throw',
@@ -29,7 +29,7 @@ const config = {
     locales: ['en', 'ur'], // Added Urdu locale
   },
 
-  
+
 
   presets: [
     [
@@ -72,7 +72,7 @@ const config = {
             label: 'Textbook',
           },
           {
-            href: 'https://github.com/subhankaladi',
+            href: 'https://github.com/Mylife-chandafatima/ai_book_2',
             label: 'GitHub',
             position: 'right',
           },
@@ -105,33 +105,16 @@ const config = {
             ],
           },
           {
-            title: 'Social Profiles',
-            items: [
-              {
-                label: 'Instagram',
-                href: 'https://instagram.com/subhan_kaladi',
-              },
-              {
-                label: 'LinkenIN',
-                href: 'https://www.linkedin.com/in/subhankaladi/',
-              },
-              {
-                label: '(X)Twitter',
-                href: 'https://x.com/subhankaladi15',
-              },
-            ],
-          },
-          {
             title: 'More',
             items: [
               {
                 label: 'GitHub',
-                href: 'https://github.com/subhankaladi',
+                href: 'https://github.com/Mylife-chandafatima/ai_book_2',
               },
             ],
           },
         ],
-        copyright: `Copyright � ${new Date().getFullYear()} Physical AI & Humanoid Robotics Textbook, Built with ❤️ by Subhan Kaladi.`,
+        copyright: `Copyright © ${new Date().getFullYear()} Physical AI & Humanoid Robotics Textbook, Built with ❤️ by Chandafatima.`,
       },
       prism: {
         theme: prismThemes.github,

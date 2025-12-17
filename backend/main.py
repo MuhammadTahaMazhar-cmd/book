@@ -22,20 +22,38 @@ logger = logging.getLogger(__name__)
 
 class DocusaurusEmbeddingPipeline:
     def __init__(self):
-        # Initialize Cohere client
-        self.cohere_client = cohere.Client(api_key=os.getenv("COHERE_API_KEY"))
+        # Initialize Cohere client with error handling
+        cohere_api_key = os.getenv("COHERE_API_KEY")
+        if not cohere_api_key or cohere_api_key == "your-cohere-api-key-here":
+            logger.warning("COHERE_API_KEY not set in environment variables. Embeddings will not work without a valid key.")
+            self.cohere_client = None
+        else:
+            try:
+                self.cohere_client = cohere.Client(api_key=cohere_api_key)
+            except Exception as e:
+                logger.error(f"Error initializing Cohere client: {e}")
+                self.cohere_client = None
 
         # Initialize Qdrant client
         qdrant_url = os.getenv("QDRANT_URL", "http://localhost:6333")
         qdrant_api_key = os.getenv("QDRANT_API_KEY")
 
-        if qdrant_api_key:
-            self.qdrant_client = QdrantClient(url=qdrant_url, api_key=qdrant_api_key)
+        if qdrant_api_key and qdrant_api_key != "your-qdrant-api-key-here":
+            try:
+                self.qdrant_client = QdrantClient(url=qdrant_url, api_key=qdrant_api_key)
+            except Exception as e:
+                logger.error(f"Error initializing Qdrant client with API key: {e}")
+                self.qdrant_client = QdrantClient(url=qdrant_url)
         else:
-            self.qdrant_client = QdrantClient(url=qdrant_url)
+            logger.info("QDRANT_API_KEY not set or using default value, connecting without API key")
+            try:
+                self.qdrant_client = QdrantClient(url=qdrant_url)
+            except Exception as e:
+                logger.error(f"Error initializing Qdrant client: {e}")
+                self.qdrant_client = None
 
         # Target URL for the Docusaurus site
-        self.target_url = "https://hackathon-physical-ai-humanoid-text-sigma.vercel.app/"
+        self.target_url = os.getenv("TARGET_URL", "https://hackathon-physical-ai-humanoid-text-sigma.vercel.app/")
 
     def get_all_urls(self, base_url: str) -> List[str]:
         """
@@ -173,6 +191,10 @@ class DocusaurusEmbeddingPipeline:
         """
         Generate embedding for text using Cohere
         """
+        if not self.cohere_client:
+            logger.error("Cohere client not initialized, cannot generate embeddings. Please set COHERE_API_KEY in environment variables.")
+            return []
+
         try:
             response = self.cohere_client.embed(
                 texts=[text],
@@ -188,6 +210,10 @@ class DocusaurusEmbeddingPipeline:
         """
         Create a Qdrant collection for storing embeddings
         """
+        if not self.qdrant_client:
+            logger.warning("Qdrant client not initialized, skipping collection creation. Please ensure Qdrant is running and properly configured.")
+            return
+
         try:
             # Check if collection already exists
             collections = self.qdrant_client.get_collections()
@@ -206,13 +232,17 @@ class DocusaurusEmbeddingPipeline:
             logger.info(f"Created collection {collection_name} with 1024-dimension vectors")
 
         except Exception as e:
-            logger.error(f"Error creating collection {collection_name}: {e}")
-            raise
+            logger.warning(f"Error creating collection {collection_name}: {e}. This is expected if Qdrant is not running. Continuing without Qdrant storage.")
+            return
 
     def save_chunk_to_qdrant(self, content: str, url: str, embedding: List[float], position: int, collection_name: str = "rag_embedding"):
         """
         Save a text chunk with its embedding to Qdrant
         """
+        if not self.qdrant_client:
+            logger.warning("Qdrant client not initialized, skipping chunk storage. Please ensure Qdrant is running and properly configured.")
+            return False
+
         try:
             # Generate a unique ID for the point
             point_id = str(uuid.uuid4())

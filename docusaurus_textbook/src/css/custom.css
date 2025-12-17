@@ -1,0 +1,101 @@
+/* Import futuristic theme */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&display=swap');
+
+/* Futuristic AI Robot Theme - Custom Styles */
+@import 'futuristic-theme.css';
+
+/* Additional overrides for Docusaurus components */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Override default Docusaurus styles for navbar */
+.navbar {
+  background: rgba(15, 25, 45, 0.8) !important;
+  backdrop-filter: blur(10px) !important;
+  border-bottom: 1px solid rgba(100, 120, 180, 0.3) !important;
+  box-shadow: 0 4px 20px rgba(0, 5, 15, 0.5) !important;
+}
+
+/* Fix for hero section */
+.hero--primary {
+  background: linear-gradient(135deg, #0a0e17 0%, #101623 50%, #0f1524 100%) !important;
+}
+
+/* Make sure the custom hero class works */
+.hero-futuristic {
+  background:
+    radial-gradient(circle at 10% 20%, rgba(70, 100, 200, 0.1) 0%, transparent 20%),
+    radial-gradient(circle at 90% 80%, rgba(100, 70, 200, 0.1) 0%, transparent 20%),
+    linear-gradient(135deg, #0a0e17 0%, #101623 50%, #0f1524 100%) !important;
+  background-attachment: fixed !important;
+  position: relative !important;
+  overflow: hidden !important;
+  padding: 80px 20px !important;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Footer customization */
+.footer {
+  background: rgba(12, 18, 35, 0.9) !important;
+  backdrop-filter: blur(10px) !important;
+  border-top: 1px solid rgba(100, 120, 180, 0.3) !important;
+}
+
+/* Custom theme colors for buttons */
+.button--primary {
+  background: linear-gradient(45deg, #3a5eff, #5d3aff) !important;
+  border-color: transparent !important;
+  box-shadow:
+    0 4px 15px rgba(58, 94, 255, 0.3),
+    0 0 0 1px rgba(93, 58, 255, 0.2) !important;
+}
+
+.button--primary:hover {
+  background: linear-gradient(45deg, #4a6dff, #6d4aff) !important;
+  box-shadow:
+    0 6px 20px rgba(58, 94, 255, 0.4),
+    0 0 20px rgba(93, 58, 255, 0.4) !important;
+}
+
+/* Code block styling for futuristic tech look */
+.code-block {
+  background: rgba(15, 25, 45, 0.5) !important;
+  border: 1px solid rgba(100, 120, 180, 0.3) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 12px rgba(0, 5, 15, 0.3) !important;
+}
+
+/* Sidebar styling */
+.menu {
+  background: rgba(20, 30, 50, 0.7) !important;
+  backdrop-filter: blur(10px) !important;
+  border-right: 1px solid rgba(100, 120, 180, 0.2) !important;
+}
+
+/* Table styling for futuristic docs */
+.table thead tr {
+  background: rgba(40, 50, 90, 0.5) !important;
+}
+
+.table th, .table td {
+  border: 1px solid rgba(100, 120, 180, 0.3) !important;
+}
+
+/* Doc article styling */
+.docItemContainer {
+  background: rgba(25, 35, 60, 0.3) !important;
+  border-radius: 16px !important;
+  padding: 2rem !important;
+  backdrop-filter: blur(5px) !important;
+  border: 1px solid rgba(100, 120, 180, 0.2) !important;
+}
+
+/* Alert boxes styling */
+.alert {
+  backdrop-filter: blur(10px) !important;
+  border-radius: 12px !important;
+}

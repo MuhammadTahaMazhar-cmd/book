@@ -1,0 +1,304 @@
+/* Futuristic AI Robot Theme - Custom Styles */
+
+/* Dark gradient background */
+body {
+  background: linear-gradient(135deg, #0a0e17 0%, #101623 50%, #0f1524 100%);
+  background-attachment: fixed;
+  color: #e0e7ff;
+  font-family: 'Segoe UI', 'Roboto', 'Ubuntu', 'Helvetica Neue', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Robotic background pattern overlay */
+body::before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    radial-gradient(circle at 10% 20%, rgba(70, 100, 200, 0.05) 0%, transparent 20%),
+    radial-gradient(circle at 90% 80%, rgba(100, 70, 200, 0.05) 0%, transparent 20%),
+    repeating-linear-gradient(45deg, rgba(50, 60, 90, 0.1) 0px, rgba(50, 60, 90, 0.1) 1px, transparent 1px, transparent 11px),
+    repeating-linear-gradient(-45deg, rgba(50, 60, 90, 0.1) 0px, rgba(50, 60, 90, 0.1) 1px, transparent 1px, transparent 11px);
+  pointer-events: none;
+  z-index: -1;
+}
+
+/* Neon glow effects for headings */
+.futuristic-title {
+  color: #ffffff;
+  text-shadow: 
+    0 0 5px rgba(100, 180, 255, 0.5),
+    0 0 10px rgba(100, 180, 255, 0.3),
+    0 0 20px rgba(100, 180, 255, 0.2);
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* Additional neon classes */
+.neon-text-primary {
+  color: #88ccff;
+  text-shadow: 
+    0 0 5px rgba(136, 204, 255, 0.7),
+    0 0 10px rgba(136, 204, 255, 0.5),
+    0 0 20px rgba(136, 204, 255, 0.3);
+}
+
+.neon-text-secondary {
+  color: #b388ff;
+  text-shadow: 
+    0 0 5px rgba(179, 136, 255, 0.7),
+    0 0 10px rgba(179, 136, 255, 0.5),
+    0 0 20px rgba(179, 136, 255, 0.3);
+}
+
+.neon-text-accent {
+  color: #88f5f5;
+  text-shadow: 
+    0 0 5px rgba(136, 245, 245, 0.7),
+    0 0 10px rgba(136, 245, 245, 0.5),
+    0 0 20px rgba(136, 245, 245, 0.3);
+}
+
+/* Glassmorphism cards */
+.card-glass {
+  background: rgba(30, 40, 70, 0.25);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(100, 120, 180, 0.2);
+  border-radius: 16px;
+  box-shadow: 
+    0 8px 32px rgba(0, 10, 30, 0.3),
+    inset 0 4px 8px rgba(255, 255, 255, 0.05),
+    inset 0 -4px 8px rgba(0, 0, 0, 0.2);
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  overflow: hidden;
+  position: relative;
+}
+
+.card-glass:hover {
+  transform: translateY(-8px);
+  box-shadow: 
+    0 12px 40px rgba(80, 120, 255, 0.3),
+    inset 0 4px 12px rgba(255, 255, 255, 0.1),
+    inset 0 -4px 12px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(120, 160, 255, 0.4);
+}
+
+/* Enhanced button styles */
+.button-futuristic {
+  background: linear-gradient(45deg, #3a5eff, #5d3aff);
+  color: white;
+  border: none;
+  padding: 14px 28px;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 
+    0 4px 15px rgba(58, 94, 255, 0.3),
+    0 0 0 1px rgba(93, 58, 255, 0.2);
+}
+
+.button-futuristic::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: 0.5s;
+}
+
+.button-futuristic:hover::before {
+  left: 100%;
+}
+
+.button-futuristic:hover {
+  transform: translateY(-3px);
+  box-shadow: 
+    0 6px 20px rgba(58, 94, 255, 0.4),
+    0 0 20px rgba(93, 58, 255, 0.4);
+  background: linear-gradient(45deg, #4a6dff, #6d4aff);
+}
+
+.button-futuristic:active {
+  transform: translateY(1px);
+}
+
+/* Futuristic navigation */
+.navbar-futuristic {
+  background: rgba(15, 25, 45, 0.8) !important;
+  backdrop-filter: blur(10px) !important;
+  border-bottom: 1px solid rgba(100, 120, 180, 0.3) !important;
+  box-shadow: 0 4px 20px rgba(0, 5, 15, 0.5) !important;
+}
+
+.navbar__link {
+  color: #c5d1f3 !important;
+  text-shadow: 
+    0 0 3px rgba(197, 209, 243, 0.3) !important;
+  transition: all 0.3s ease !important;
+}
+
+.navbar__link:hover {
+  color: #88ccff !important;
+  text-shadow: 
+    0 0 8px rgba(136, 204, 255, 0.7) !important;
+}
+
+/* Futuristic hero section */
+.hero-futuristic {
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(60, 80, 180, 0.2) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(80, 60, 180, 0.2) 0%, transparent 50%),
+    linear-gradient(135deg, #0f1524 0%, #121a2a 100%) !important;
+  padding: 100px 20px !important;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-futuristic::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    linear-gradient(90deg, transparent, rgba(100, 150, 255, 0.05), transparent),
+    linear-gradient(0deg, transparent, rgba(100, 150, 255, 0.05), transparent);
+  animation: scan-line 8s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes scan-line {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100%); }
+}
+
+/* Futuristic content sections */
+.section-futuristic {
+  padding: 80px 20px;
+  position: relative;
+  background: transparent;
+  overflow: hidden;
+}
+
+.section-futuristic-alt {
+  padding: 80px 20px;
+  background: rgba(18, 28, 50, 0.3);
+  backdrop-filter: blur(5px);
+  border-top: 1px solid rgba(100, 120, 180, 0.1);
+  border-bottom: 1px solid rgba(100, 120, 180, 0.1);
+}
+
+/* Futuristic card grid */
+.grid-futuristic {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 30px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* Futuristic typography */
+.h1-futuristic, h1 {
+  font-family: 'Orbitron', 'Segoe UI', sans-serif;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.h2-futuristic, h2 {
+  font-family: 'Orbitron', 'Segoe UI', sans-serif;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+}
+
+/* Futuristic footer */
+.footer-futuristic {
+  background: rgba(12, 18, 35, 0.9) !important;
+  backdrop-filter: blur(10px) !important;
+  border-top: 1px solid rgba(100, 120, 180, 0.3) !important;
+  padding: 40px 20px 20px !important;
+}
+
+/* Hover animations for links */
+.link-futuristic {
+  color: #88ccff !important;
+  text-decoration: none;
+  position: relative;
+  padding-bottom: 2px;
+  transition: all 0.3s ease;
+}
+
+.link-futuristic::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(to right, #3a5eff, #5d3aff);
+  transition: width 0.3s ease;
+}
+
+.link-futuristic:hover::after {
+  width: 100%;
+}
+
+.link-futuristic:hover {
+  color: #c5d1f3 !important;
+  text-shadow: 
+    0 0 8px rgba(197, 209, 243, 0.7) !important;
+}
+
+/* Futuristic loading animations */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.float-element {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Animation for reveal on scroll */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.reveal-on-scroll.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Custom scrollbar for futuristic feel */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(15, 25, 45, 0.2);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(45deg, #3a5eff, #5d3aff);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(45deg, #4a6dff, #6d4aff);
+}
